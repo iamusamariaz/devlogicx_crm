@@ -82,11 +82,13 @@ Inserts one demo client, two leads, a project with an invoice and a calendar fol
 
 ## Scheduled automations
 
-Real-time hooks run inline (lead assigned, task assigned, project completed, payment recorded, ticket assignment). Time-based rules require scheduling the cron endpoint, e.g. every 15 minutes:
+Real-time hooks run inline (lead assigned, task assigned, project completed, payment recorded, ticket assignment). Time-based rules require scheduling the cron endpoint:
 
 ```bash
 curl -s "https://your-app.example.com/api/cron/automation?secret=$CRON_SECRET"
 ```
+
+**On Vercel**, `vercel.json` already registers the cron job (daily at 06:00 UTC). Vercel automatically sends `Authorization: Bearer $CRON_SECRET` when the `CRON_SECRET` env var is set — no `?secret=` param needed. On the **Pro** plan you can raise the frequency in `vercel.json` to `"*/15 * * * *"` for near-real-time reminders (Hobby plan is limited to daily).
 
 It performs: stale-lead follow-up reminders (config `{"days":5}`), task deadline reminders (due within 24h), invoice overdue marking + accountant notifications. Toggles live in **Settings → Automations**.
 
